@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    command: gunicorn --bind 0.0.0.0:5000 wsgi:application
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_CONFIG=production
+      - SECRET_KEY=change-this-in-production
+    restart: unless-stopped
+
+  # Uncomment below section to add PostgreSQL database
+  # db:
+  #   image: postgres:13
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   environment:
+  #     - POSTGRES_DB=todo
+  #     - POSTGRES_USER=postgres
+  #     - POSTGRES_PASSWORD=password
+
+# volumes:
+#   postgres_data:
